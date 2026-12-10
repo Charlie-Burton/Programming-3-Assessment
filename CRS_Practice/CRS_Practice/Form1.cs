@@ -9,6 +9,7 @@ namespace CRS_Practice
             InitializeComponent();
 
 
+            // Test clients used to check search and display
             clients.Add(new Client
             {
                 ClientId = "C001",
@@ -72,12 +73,14 @@ namespace CRS_Practice
                 ClientCategory = "Laptops & PC",
                 ClientAddress = "72 Haviland road, Middlesbrough"
             });
+            // Start with "Name" selected and show all clients
             cmbFilter.SelectedIndex = 0;
             btnShowAll_Click(this, EventArgs.Empty);
 
         }
 
 
+        // Shows all clients, sorted by name or as stored
         private void btnShowAll_Click(object sender, EventArgs e)
         {
             if (rbSorted.Checked)
@@ -95,11 +98,13 @@ namespace CRS_Practice
 
         }
 
+        // Refreshes the table when "Sorted by name" is picked
         private void radioButton1_CheckedChanged(object sender, EventArgs e)
         {
             btnShowAll_Click(sender, e);
         }
 
+        // Refreshes the table when "As stored" is picked
         private void radioButton2_CheckedChanged(object sender, EventArgs e)
         {
             btnShowAll_Click(sender, e);
@@ -110,6 +115,7 @@ namespace CRS_Practice
 
         }
 
+        // Searches clients by the chosen filter and shows the matches
         private void btnSearch_Click(object sender, EventArgs e)
         {
             string searchText = txtSearch.Text.Trim();
