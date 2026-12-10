@@ -141,6 +141,10 @@ namespace CRS_Practice
             }
 
             dgvClients.DataSource = results;
+            if (results.Count == 0)
+            {
+                MessageBox.Show("No clients found.", "Search", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
         }
 
         private void label1_Click(object sender, EventArgs e)
